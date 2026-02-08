@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tulokset — ContractCheck</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="screen">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">📋</span>
+          <span>ContractCheck</span>
+        </a>
+        <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+    
+    <!-- Step Indicator -->
+    <div class="steps">
+      <div class="step-dot completed"></div>
+      <div class="step-dot completed"></div>
+      <div class="step-dot active"></div>
+    </div>
+    
+    <!-- Main Content -->
+    <main style="padding: var(--space-lg) 0 var(--space-3xl);">
+      <div class="container">
+        
+        <div class="stack stack-xl">
+          
+          <!-- Header with overall risk -->
+          <div class="stack stack-md center animate-fade-in">
+            <span class="badge badge-danger">Korkea riski</span>
+            <h2>Analyysin tulokset</h2>
+            <p>Toimittajasopimus • 12 sivua</p>
+          </div>
+          
+          <!-- Risk Summary -->
+          <div class="risk-summary animate-slide-up">
+            <div class="risk-item high">
+              <div class="risk-item-left">
+                <span class="risk-count">2</span>
+                <span>Kriittistä</span>
+              </div>
+              <span class="badge badge-danger">Korkea</span>
+            </div>
+            <div class="risk-item medium">
+              <div class="risk-item-left">
+                <span class="risk-count">3</span>
+                <span>Huomioitavaa</span>
+              </div>
+              <span class="badge badge-warning">Keski</span>
+            </div>
+            <div class="risk-item low">
+              <div class="risk-item-left">
+                <span class="risk-count">5</span>
+                <span>OK</span>
+              </div>
+              <span class="badge badge-success">Matala</span>
+            </div>
+          </div>
+          
+          <!-- Findings -->
+          <div class="stack stack-md">
+            <h3>Löydökset</h3>
+            
+            <!-- Finding 1 -->
+            <div class="finding high">
+              <div class="finding-header">
+                <span class="finding-title">Epätavallisen tiukka vastuunrajoitus</span>
+                <span class="finding-section">§3.2</span>
+              </div>
+              <p class="finding-desc">
+                Vastuuraja (<span class="highlight">1 kk palvelumaksu</span>) on huomattavasti toimialan standardia matalampi. Tyypillinen raja on 6-12 kk.
+              </p>
+              <div class="finding-suggestion">
+                <strong class="text-accent">💡 Ehdotus:</strong> Neuvottele vastuurajaksi vähintään 6 kuukauden palvelumaksut.
+              </div>
+            </div>
+            
+            <!-- Finding 2 -->
+            <div class="finding high">
+              <div class="finding-header">
+                <span class="finding-title">Pitkä automaattinen uusintajakso</span>
+                <span class="finding-section">§7.1</span>
+              </div>
+              <p class="finding-desc">
+                <span class="highlight">6 kk irtisanomisaika</span> + automaattinen 12 kk uusinta = sitoudut vähintään 18 kuukaudeksi huomaamatta.
+              </p>
+              <div class="finding-suggestion">
+                <strong class="text-accent">💡 Ehdotus:</strong> Vaadi 3 kk irtisanomisaikaa tai poista automaattinen uusinta.
+              </div>
+            </div>
+            
+            <!-- Finding 3 -->
+            <div class="finding medium">
+              <div class="finding-header">
+                <span class="finding-title">Yksipuolinen hinnanmuutosoikeus</span>
+                <span class="finding-section">§9.3</span>
+              </div>
+              <p class="finding-desc">
+                Toimittaja voi muuttaa hintoja <span class="highlight">30 päivän varoitusajalla</span> ilman ylärajaa.
+              </p>
+              <div class="finding-suggestion">
+                <strong class="text-accent">💡 Ehdotus:</strong> Lisää hinnanmuutoksille yläraja (esim. max 5%/vuosi).
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- CTA -->
+          <div class="stack stack-md mt-lg">
+            <a href="#" class="btn btn-primary">
+              📥 Lataa raportti (PDF)
+            </a>
+            <a href="upload.html" class="btn btn-secondary">
+              Tarkista toinen sopimus
+            </a>
+          </div>
+          
+          <!-- Disclaimer -->
+          <div class="card" style="background: var(--warning-soft); border-color: var(--warning);">
+            <p style="font-size: 0.8125rem; color: var(--text);">
+              ⚠️ <strong>Huom:</strong> ContractCheck ei ole lakimiespalvelu. Suosittelemme lakimieskonsultaatiota kriittisissä sopimuksissa.
+            </p>
+          </div>
+          
+        </div>
+        
+      </div>
+    </main>
+    
+  </div>
+  
+  <div class="demo-tag">Demo</div>
+</body>
+</html>

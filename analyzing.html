@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Analysoidaan... — ContractCheck</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <style>
+    .analysis-step {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      opacity: 0.4;
+      transition: all var(--transition-base);
+    }
+    
+    .analysis-step.active {
+      opacity: 1;
+      background: var(--accent-soft);
+    }
+    
+    .analysis-step.completed {
+      opacity: 1;
+    }
+    
+    .step-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      background: var(--border);
+      transition: all var(--transition-base);
+    }
+    
+    .analysis-step.active .step-icon {
+      background: var(--accent);
+      color: white;
+      animation: pulse 1s ease-in-out infinite;
+    }
+    
+    .analysis-step.completed .step-icon {
+      background: var(--success);
+      color: white;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">📋</span>
+          <span>ContractCheck</span>
+        </a>
+        <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+    
+    <!-- Step Indicator -->
+    <div class="steps">
+      <div class="step-dot completed"></div>
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="screen-content">
+      <div class="container">
+        
+        <div class="stack stack-xl animate-fade-in">
+          
+          <!-- Header -->
+          <div class="stack stack-sm center">
+            <h2>Analysoidaan sopimusta</h2>
+            <p>Tämä kestää noin 30 sekuntia</p>
+          </div>
+          
+          <!-- Progress steps -->
+          <div class="stack stack-sm" id="analysisSteps">
+            
+            <div class="analysis-step" id="step1">
+              <div class="step-icon">1</div>
+              <div class="stack stack-xs">
+                <span style="font-weight: 500;">Luetaan dokumentti</span>
+                <span class="text-muted" style="font-size: 0.8125rem;">Tekstitunnistus ja jäsentely</span>
+              </div>
+            </div>
+            
+            <div class="analysis-step" id="step2">
+              <div class="step-icon">2</div>
+              <div class="stack stack-xs">
+                <span style="font-weight: 500;">Tunnistetaan ehdot</span>
+                <span class="text-muted" style="font-size: 0.8125rem;">Vastuut, hinnat, irtisanominen</span>
+              </div>
+            </div>
+            
+            <div class="analysis-step" id="step3">
+              <div class="step-icon">3</div>
+              <div class="stack stack-xs">
+                <span style="font-weight: 500;">Analysoidaan riskit</span>
+                <span class="text-muted" style="font-size: 0.8125rem;">Vertailu toimialastandardeihin</span>
+              </div>
+            </div>
+            
+            <div class="analysis-step" id="step4">
+              <div class="step-icon">4</div>
+              <div class="stack stack-xs">
+                <span style="font-weight: 500;">Luodaan raportti</span>
+                <span class="text-muted" style="font-size: 0.8125rem;">Ehdotukset ja yhteenveto</span>
+              </div>
+            </div>
+            
+          </div>
+          
+        </div>
+        
+      </div>
+    </main>
+    
+  </div>
+  
+  <div class="demo-tag">Demo</div>
+  
+  <script>
+    // Simulate analysis progress
+    const steps = ['step1', 'step2', 'step3', 'step4'];
+    let currentStep = 0;
+    
+    function advanceStep() {
+      if (currentStep > 0) {
+        document.getElementById(steps[currentStep - 1]).classList.remove('active');
+        document.getElementById(steps[currentStep - 1]).classList.add('completed');
+        document.getElementById(steps[currentStep - 1]).querySelector('.step-icon').innerHTML = '✓';
+      }
+      
+      if (currentStep < steps.length) {
+        document.getElementById(steps[currentStep]).classList.add('active');
+        currentStep++;
+        setTimeout(advanceStep, 1200);
+      } else {
+        // All done, redirect to results
+        setTimeout(() => {
+          window.location.href = 'results.html';
+        }, 600);
+      }
+    }
+    
+    // Start animation after page loads
+    setTimeout(advanceStep, 500);
+  </script>
+</body>
+</html>
