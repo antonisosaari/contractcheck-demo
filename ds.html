@@ -11,61 +11,48 @@
       padding: var(--space-xl) 0;
       border-bottom: 1px solid var(--border);
     }
-    
-    .ds-section:last-child {
-      border-bottom: none;
-    }
-    
     .ds-title {
-      font-size: 0.75rem;
+      font-size: 0.6875rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--text-muted);
       margin-bottom: var(--space-md);
     }
-    
     .color-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      display: flex;
+      flex-direction: column;
       gap: var(--space-sm);
     }
-    
     .color-swatch {
       padding: var(--space-md);
       border-radius: var(--radius-md);
       font-size: 0.75rem;
-    }
-    
-    .component-demo {
-      padding: var(--space-lg);
-      background: var(--bg);
-      border-radius: var(--radius-md);
-      margin-top: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
   </style>
 </head>
 <body>
   <div class="screen">
     
-    <!-- Header -->
     <header class="header">
       <div class="container header-inner">
         <a href="index.html" class="logo">
-          <span class="logo-icon">📋</span>
+          <span>📋</span>
           <span>ContractCheck</span>
         </a>
         <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
       </div>
     </header>
     
-    <!-- Main Content -->
     <main style="padding: var(--space-lg) 0 var(--space-3xl);">
       <div class="container">
         
         <div class="stack stack-sm mb-xl">
-          <span class="badge badge-accent">v1.0</span>
+          <span class="badge badge-accent">v2.0</span>
           <h1>Design System</h1>
-          <p>Komponentit ja tyylit ContractCheck-demoon</p>
+          <p>Finarrow + Amply inspired</p>
         </div>
         
         <!-- Colors -->
@@ -73,22 +60,28 @@
           <h3 class="ds-title">Värit</h3>
           <div class="color-grid">
             <div class="color-swatch" style="background: var(--accent); color: white;">
-              Accent<br>--accent
+              <span>Accent</span>
+              <span>Teal / Mint</span>
             </div>
             <div class="color-swatch" style="background: var(--accent-soft); color: var(--accent-text);">
-              Accent Soft<br>--accent-soft
+              <span>Accent Soft</span>
+              <span>Backgrounds</span>
+            </div>
+            <div class="color-swatch" style="background: var(--accent-secondary); color: white;">
+              <span>Secondary</span>
+              <span>Coral</span>
             </div>
             <div class="color-swatch" style="background: var(--success); color: white;">
-              Success<br>--success
+              <span>Success</span>
+              <span>Green</span>
             </div>
             <div class="color-swatch" style="background: var(--warning); color: white;">
-              Warning<br>--warning
+              <span>Warning</span>
+              <span>Orange</span>
             </div>
             <div class="color-swatch" style="background: var(--danger); color: white;">
-              Danger<br>--danger
-            </div>
-            <div class="color-swatch" style="background: var(--bg-elevated); border: 1px solid var(--border);">
-              Card BG<br>--bg-elevated
+              <span>Danger</span>
+              <span>Red</span>
             </div>
           </div>
         </section>
@@ -97,29 +90,29 @@
         <section class="ds-section">
           <h3 class="ds-title">Typografia</h3>
           <div class="stack stack-md">
-            <h1>Heading 1 — 2rem</h1>
-            <h2>Heading 2 — 1.5rem</h2>
-            <h3>Heading 3 — 1.25rem</h3>
-            <p>Body text — Tämä on leipätekstiä joka käyttää var(--text-secondary) väriä.</p>
-            <p class="text-muted">Muted text — Toissijainen teksti</p>
-            <p>Teksti jossa <span class="highlight">korostettu sana</span> highlight-tyylillä.</p>
-            <p>Teksti jossa <span class="text-accent">accent-värinen</span> sana.</p>
+            <h1>Heading 1</h1>
+            <h2>Heading 2</h2>
+            <h3>Heading 3</h3>
+            <p>Body text — sekundäärinen väri</p>
+            <p>Teksti jossa <span class="highlight">highlight</span></p>
+            <p>Teksti jossa <span class="text-accent">accent</span></p>
           </div>
         </section>
         
-        <!-- Buttons -->
+        <!-- Buttons (Pills) -->
         <section class="ds-section">
-          <h3 class="ds-title">Napit</h3>
+          <h3 class="ds-title">Napit (Pillerit)</h3>
           <div class="stack stack-md">
-            <button class="btn btn-primary">Primary Button</button>
-            <button class="btn btn-secondary">Secondary Button</button>
-            <button class="btn btn-ghost">Ghost Button</button>
+            <button class="btn btn-primary">Primary Pill</button>
+            <button class="btn btn-secondary">Secondary Pill</button>
+            <button class="btn btn-coral">Coral Pill</button>
+            <button class="btn btn-ghost">Ghost</button>
           </div>
         </section>
         
         <!-- Badges -->
         <section class="ds-section">
-          <h3 class="ds-title">Badget</h3>
+          <h3 class="ds-title">Badget (Pillerit)</h3>
           <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
             <span class="badge badge-accent">Accent</span>
             <span class="badge badge-success">Success</span>
@@ -134,37 +127,57 @@
           <div class="stack stack-md">
             <div class="card">
               <p style="font-weight: 500;">Peruskortti</p>
-              <p class="text-muted" style="font-size: 0.875rem;">Käytetään sisällön erotteluun.</p>
+              <p class="text-muted" style="font-size: 0.875rem;">Solid background</p>
+            </div>
+            <div class="card card-glass">
+              <p style="font-weight: 500;">Glass-kortti</p>
+              <p class="text-muted" style="font-size: 0.875rem;">Blur + transparency</p>
             </div>
             <div class="card card-interactive">
-              <p style="font-weight: 500;">Interaktiivinen kortti</p>
-              <p class="text-muted" style="font-size: 0.875rem;">Hover-efekti ja klikattava.</p>
+              <p style="font-weight: 500;">Interaktiivinen</p>
+              <p class="text-muted" style="font-size: 0.875rem;">Hover & click</p>
             </div>
           </div>
         </section>
         
-        <!-- Step Indicator -->
+        <!-- Party Selection -->
+        <section class="ds-section">
+          <h3 class="ds-title">Osapuolivalinta</h3>
+          <div class="stack stack-md">
+            <div class="party-card">
+              <div class="party-icon">🏢</div>
+              <div class="party-name">Asiakas Oy</div>
+              <div class="party-role">Tilaaja</div>
+            </div>
+            <div class="party-card selected">
+              <div class="party-icon">💼</div>
+              <div class="party-name">Toimittaja</div>
+              <div class="party-role">Valittu</div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Steps -->
         <section class="ds-section">
           <h3 class="ds-title">Askelmerkki</h3>
-          <div class="component-demo">
-            <div class="steps">
-              <div class="step-dot completed"></div>
-              <div class="step-dot active"></div>
-              <div class="step-dot"></div>
-            </div>
+          <div class="steps" style="padding: var(--space-lg); background: var(--bg-elevated); border-radius: var(--radius-md);">
+            <div class="step-dot completed"></div>
+            <div class="step-dot active"></div>
+            <div class="step-dot"></div>
+            <div class="step-dot"></div>
           </div>
         </section>
         
-        <!-- Upload Zone -->
+        <!-- Message Box -->
         <section class="ds-section">
-          <h3 class="ds-title">Latauskenttä</h3>
-          <div class="upload-zone" style="padding: var(--space-xl);">
-            <div class="upload-icon">📄</div>
-            <h3>Pudota tiedosto</h3>
-            <p class="text-muted">tai klikkaa valitaksesi</p>
-            <div class="file-types">
-              <span class="file-type">PDF</span>
-              <span class="file-type">DOCX</span>
+          <h3 class="ds-title">Viestilaatikko</h3>
+          <div class="message-box">
+            <div class="message-header">
+              <span class="text-muted" style="font-size: 0.8125rem;">Vastaanottaja</span>
+              <span style="font-weight: 500;">Toimittaja Oy</span>
+            </div>
+            <div class="message-content">
+              <p>Esimerkki automaattisesti generoidusta viestistä vastapuolelle.</p>
             </div>
           </div>
         </section>
@@ -172,87 +185,24 @@
         <!-- Findings -->
         <section class="ds-section">
           <h3 class="ds-title">Löydöskortit</h3>
-          <div class="stack stack-md">
-            <div class="finding high" style="opacity: 1; animation: none;">
-              <div class="finding-header">
-                <span class="finding-title">Korkea riski</span>
-                <span class="finding-section">§3.2</span>
-              </div>
-              <p class="finding-desc">Kuvaus ongelmasta.</p>
-              <div class="finding-suggestion">
-                <strong class="text-accent">💡 Ehdotus:</strong> Korjausehdotus.
-              </div>
+          <div class="finding high" style="opacity: 1; animation: none;">
+            <div class="finding-header">
+              <span class="finding-title">Korkea riski</span>
+              <span class="finding-section">§3.2</span>
             </div>
-            
-            <div class="finding medium" style="opacity: 1; animation: none;">
-              <div class="finding-header">
-                <span class="finding-title">Keskitason riski</span>
-                <span class="finding-section">§5.1</span>
-              </div>
-              <p class="finding-desc">Kuvaus huomioitavasta asiasta.</p>
+            <p class="finding-desc">Kuvaus ongelmasta ja <span class="highlight">korostus</span>.</p>
+          </div>
+          <div class="finding medium" style="opacity: 1; animation: none;">
+            <div class="finding-header">
+              <span class="finding-title">Keskitaso</span>
+              <span class="finding-section">§5.1</span>
             </div>
-            
-            <div class="finding low" style="opacity: 1; animation: none;">
-              <div class="finding-header">
-                <span class="finding-title">Matala riski</span>
-                <span class="finding-section">§8.4</span>
-              </div>
-              <p class="finding-desc">Kaikki OK.</p>
-            </div>
+            <p class="finding-desc">Huomioitava asia.</p>
           </div>
         </section>
         
-        <!-- Risk Summary -->
-        <section class="ds-section">
-          <h3 class="ds-title">Riskiyhteenveto</h3>
-          <div class="risk-summary">
-            <div class="risk-item high">
-              <div class="risk-item-left">
-                <span class="risk-count">2</span>
-                <span>Kriittistä</span>
-              </div>
-              <span class="badge badge-danger">Korkea</span>
-            </div>
-            <div class="risk-item medium">
-              <div class="risk-item-left">
-                <span class="risk-count">3</span>
-                <span>Huomioitavaa</span>
-              </div>
-              <span class="badge badge-warning">Keski</span>
-            </div>
-          </div>
-        </section>
-        
-        <!-- Spacing -->
-        <section class="ds-section">
-          <h3 class="ds-title">Välit</h3>
-          <div class="stack stack-sm">
-            <div style="display: flex; align-items: center; gap: var(--space-md);">
-              <div style="width: 4px; height: 20px; background: var(--accent);"></div>
-              <code>--space-xs: 4px</code>
-            </div>
-            <div style="display: flex; align-items: center; gap: var(--space-md);">
-              <div style="width: 8px; height: 20px; background: var(--accent);"></div>
-              <code>--space-sm: 8px</code>
-            </div>
-            <div style="display: flex; align-items: center; gap: var(--space-md);">
-              <div style="width: 16px; height: 20px; background: var(--accent);"></div>
-              <code>--space-md: 16px</code>
-            </div>
-            <div style="display: flex; align-items: center; gap: var(--space-md);">
-              <div style="width: 24px; height: 20px; background: var(--accent);"></div>
-              <code>--space-lg: 24px</code>
-            </div>
-            <div style="display: flex; align-items: center; gap: var(--space-md);">
-              <div style="width: 32px; height: 20px; background: var(--accent);"></div>
-              <code>--space-xl: 32px</code>
-            </div>
-          </div>
-        </section>
-        
-        <!-- Back link -->
         <div class="mt-xl">
-          <a href="index.html" class="btn btn-ghost">← Takaisin demoon</a>
+          <a href="index.html" class="btn btn-ghost">← Demoon</a>
         </div>
         
       </div>
@@ -260,6 +210,6 @@
     
   </div>
   
-  <div class="demo-tag">Design System</div>
+  <div class="demo-tag">DS</div>
 </body>
 </html>

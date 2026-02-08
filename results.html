@@ -10,35 +10,33 @@
 <body>
   <div class="screen">
     
-    <!-- Header -->
     <header class="header">
       <div class="container header-inner">
         <a href="index.html" class="logo">
-          <span class="logo-icon">📋</span>
+          <span>📋</span>
           <span>ContractCheck</span>
         </a>
         <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
       </div>
     </header>
     
-    <!-- Step Indicator -->
     <div class="steps">
+      <div class="step-dot completed"></div>
       <div class="step-dot completed"></div>
       <div class="step-dot completed"></div>
       <div class="step-dot active"></div>
     </div>
     
-    <!-- Main Content -->
     <main style="padding: var(--space-lg) 0 var(--space-3xl);">
       <div class="container">
         
         <div class="stack stack-xl">
           
-          <!-- Header with overall risk -->
+          <!-- Header -->
           <div class="stack stack-md center animate-fade-in">
             <span class="badge badge-danger">Korkea riski</span>
-            <h2>Analyysin tulokset</h2>
-            <p>Toimittajasopimus • 12 sivua</p>
+            <h2>Analyysi valmis</h2>
+            <p>Toimittajasopimus • Asiakas Oy</p>
           </div>
           
           <!-- Risk Summary -->
@@ -57,68 +55,75 @@
               </div>
               <span class="badge badge-warning">Keski</span>
             </div>
-            <div class="risk-item low">
-              <div class="risk-item-left">
-                <span class="risk-count">5</span>
-                <span>OK</span>
+          </div>
+          
+          <!-- Generated Message -->
+          <div class="stack stack-md">
+            <h3>Valmis viesti toimittajalle</h3>
+            
+            <div class="message-box animate-slide-up">
+              <div class="message-header">
+                <span class="text-muted" style="font-size: 0.8125rem;">Vastaanottaja</span>
+                <span style="font-weight: 500;">SoftVendor Ltd</span>
               </div>
-              <span class="badge badge-success">Matala</span>
+              <div class="message-content">
+                <p>Hei,</p>
+                <p>Olemme käyneet läpi sopimusluonnoksen ja haluaisimme ehdottaa seuraavia muutoksia ennen allekirjoitusta:</p>
+                <p><strong>1. Vastuunrajoitus (§3.2)</strong><br>
+                Nykyinen raja (1 kk palvelumaksu) on mielestämme liian matala. Ehdotamme <span class="highlight">6 kuukauden palvelumaksuja</span> tai vähintään €50 000 ylärajaa.</p>
+                <p><strong>2. Automaattinen uusinta (§7.1)</strong><br>
+                6 kuukauden irtisanomisaika on pitkä. Ehdotamme <span class="highlight">3 kuukauden irtisanomisaikaa</span> tai automaattisen uusinnan poistamista.</p>
+                <p><strong>3. Hinnanmuutokset (§9.3)</strong><br>
+                Pyydämme lisäämään <span class="highlight">vuosittaisen ylärajan (max 5%)</span> hinnanmuutoksille.</p>
+                <p>Odotan kommenttejanne.</p>
+                <p>Ystävällisin terveisin,<br>
+                <strong>Asiakas Oy</strong></p>
+              </div>
             </div>
+            
+            <button class="btn btn-primary" onclick="copyMessage()">
+              📋 Kopioi viesti
+            </button>
           </div>
           
           <!-- Findings -->
-          <div class="stack stack-md">
+          <div class="stack stack-md mt-lg">
             <h3>Löydökset</h3>
             
-            <!-- Finding 1 -->
             <div class="finding high">
               <div class="finding-header">
-                <span class="finding-title">Epätavallisen tiukka vastuunrajoitus</span>
+                <span class="finding-title">Tiukka vastuunrajoitus</span>
                 <span class="finding-section">§3.2</span>
               </div>
               <p class="finding-desc">
-                Vastuuraja (<span class="highlight">1 kk palvelumaksu</span>) on huomattavasti toimialan standardia matalampi. Tyypillinen raja on 6-12 kk.
+                Vastuuraja (<span class="highlight">1 kk</span>) on toimialan standardia matalampi.
               </p>
-              <div class="finding-suggestion">
-                <strong class="text-accent">💡 Ehdotus:</strong> Neuvottele vastuurajaksi vähintään 6 kuukauden palvelumaksut.
-              </div>
             </div>
             
-            <!-- Finding 2 -->
             <div class="finding high">
               <div class="finding-header">
-                <span class="finding-title">Pitkä automaattinen uusintajakso</span>
+                <span class="finding-title">Pitkä sitoutuminen</span>
                 <span class="finding-section">§7.1</span>
               </div>
               <p class="finding-desc">
-                <span class="highlight">6 kk irtisanomisaika</span> + automaattinen 12 kk uusinta = sitoudut vähintään 18 kuukaudeksi huomaamatta.
+                <span class="highlight">6 kk irtisanomisaika</span> + automaattinen 12 kk uusinta.
               </p>
-              <div class="finding-suggestion">
-                <strong class="text-accent">💡 Ehdotus:</strong> Vaadi 3 kk irtisanomisaikaa tai poista automaattinen uusinta.
-              </div>
             </div>
             
-            <!-- Finding 3 -->
             <div class="finding medium">
               <div class="finding-header">
-                <span class="finding-title">Yksipuolinen hinnanmuutosoikeus</span>
+                <span class="finding-title">Yksipuolinen hinnoittelu</span>
                 <span class="finding-section">§9.3</span>
               </div>
               <p class="finding-desc">
-                Toimittaja voi muuttaa hintoja <span class="highlight">30 päivän varoitusajalla</span> ilman ylärajaa.
+                Toimittaja voi muuttaa hintoja <span class="highlight">30 pv varoitusajalla</span>.
               </p>
-              <div class="finding-suggestion">
-                <strong class="text-accent">💡 Ehdotus:</strong> Lisää hinnanmuutoksille yläraja (esim. max 5%/vuosi).
-              </div>
             </div>
             
           </div>
           
-          <!-- CTA -->
+          <!-- Actions -->
           <div class="stack stack-md mt-lg">
-            <a href="#" class="btn btn-primary">
-              📥 Lataa raportti (PDF)
-            </a>
             <a href="upload.html" class="btn btn-secondary">
               Tarkista toinen sopimus
             </a>
@@ -127,7 +132,7 @@
           <!-- Disclaimer -->
           <div class="card" style="background: var(--warning-soft); border-color: var(--warning);">
             <p style="font-size: 0.8125rem; color: var(--text);">
-              ⚠️ <strong>Huom:</strong> ContractCheck ei ole lakimiespalvelu. Suosittelemme lakimieskonsultaatiota kriittisissä sopimuksissa.
+              ⚠️ ContractCheck ei ole lakimiespalvelu. Suosittelemme lakimieskonsultaatiota kriittisissä sopimuksissa.
             </p>
           </div>
           
@@ -139,5 +144,35 @@
   </div>
   
   <div class="demo-tag">Demo</div>
+  
+  <script>
+    function copyMessage() {
+      const message = `Hei,
+
+Olemme käyneet läpi sopimusluonnoksen ja haluaisimme ehdottaa seuraavia muutoksia ennen allekirjoitusta:
+
+1. Vastuunrajoitus (§3.2)
+Nykyinen raja (1 kk palvelumaksu) on mielestämme liian matala. Ehdotamme 6 kuukauden palvelumaksuja tai vähintään €50 000 ylärajaa.
+
+2. Automaattinen uusinta (§7.1)
+6 kuukauden irtisanomisaika on pitkä. Ehdotamme 3 kuukauden irtisanomisaikaa tai automaattisen uusinnan poistamista.
+
+3. Hinnanmuutokset (§9.3)
+Pyydämme lisäämään vuosittaisen ylärajan (max 5%) hinnanmuutoksille.
+
+Odotan kommenttejanne.
+
+Ystävällisin terveisin,
+Asiakas Oy`;
+      
+      navigator.clipboard.writeText(message).then(() => {
+        const btn = event.target;
+        btn.innerHTML = '✓ Kopioitu!';
+        setTimeout(() => {
+          btn.innerHTML = '📋 Kopioi viesti';
+        }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>

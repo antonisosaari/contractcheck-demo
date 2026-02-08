@@ -10,73 +10,56 @@
 <body>
   <div class="screen">
     
-    <!-- Header -->
     <header class="header">
       <div class="container header-inner">
         <a href="index.html" class="logo">
-          <span class="logo-icon">📋</span>
+          <span>📋</span>
           <span>ContractCheck</span>
         </a>
         <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
       </div>
     </header>
     
-    <!-- Step Indicator -->
     <div class="steps">
       <div class="step-dot active"></div>
       <div class="step-dot"></div>
       <div class="step-dot"></div>
+      <div class="step-dot"></div>
     </div>
     
-    <!-- Main Content -->
     <main class="screen-content">
       <div class="container">
         
-        <div class="stack stack-lg animate-fade-in">
+        <div class="stack stack-xl animate-fade-in">
           
-          <!-- Header -->
           <div class="stack stack-sm center">
             <h2>Lataa sopimus</h2>
             <p>Vedä tiedosto tai klikkaa valitaksesi</p>
           </div>
           
-          <!-- Upload Zone -->
           <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
             <div class="upload-icon">📄</div>
-            <h3>Pudota tiedosto tähän</h3>
-            <p class="text-muted">tai klikkaa valitaksesi</p>
+            <h3>Pudota tiedosto</h3>
+            <p class="text-muted">PDF, Word tai kuva</p>
             <div class="file-types">
               <span class="file-type">PDF</span>
               <span class="file-type">DOCX</span>
-              <span class="file-type">Kuva</span>
+              <span class="file-type">JPG</span>
             </div>
             <input type="file" id="fileInput" hidden accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
           </div>
           
-          <!-- Sample contracts -->
-          <div class="stack stack-sm mt-lg">
-            <p class="text-muted center" style="font-size: 0.875rem;">Tai kokeile esimerkkisopimuksella:</p>
-            
-            <a href="analyzing.html" class="card card-interactive">
-              <div class="stack stack-xs">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="stack stack-sm">
+            <p class="text-muted center" style="font-size: 0.875rem;">Tai kokeile esimerkillä:</p>
+            <a href="parties.html" class="card card-interactive">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="stack stack-xs">
                   <span style="font-weight: 600;">Toimittajasopimus</span>
-                  <span class="badge badge-warning">3 riskiä</span>
+                  <span class="text-muted" style="font-size: 0.8125rem;">SaaS-palvelun käyttöehdot</span>
                 </div>
-                <p style="font-size: 0.875rem;">SaaS-palvelun käyttöehdot</p>
+                <span style="font-size: 1.25rem;">→</span>
               </div>
             </a>
-            
-            <a href="analyzing.html" class="card card-interactive">
-              <div class="stack stack-xs">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <span style="font-weight: 600;">Toimitilavuokra</span>
-                  <span class="badge badge-danger">5 riskiä</span>
-                </div>
-                <p style="font-size: 0.875rem;">Liikehuoneiston vuokrasopimus</p>
-              </div>
-            </a>
-            
           </div>
           
         </div>
@@ -84,11 +67,8 @@
       </div>
     </main>
     
-    <!-- Footer -->
     <footer class="footer">
-      <div class="container">
-        <a href="index.html" class="btn btn-ghost">← Takaisin</a>
-      </div>
+      <a href="index.html" class="btn btn-ghost">← Takaisin</a>
     </footer>
     
   </div>
@@ -96,32 +76,30 @@
   <div class="demo-tag">Demo</div>
   
   <script>
-    // Drag and drop handling
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
     
-    ['dragenter', 'dragover'].forEach(event => {
-      dropZone.addEventListener(event, (e) => {
-        e.preventDefault();
+    ['dragenter', 'dragover'].forEach(e => {
+      dropZone.addEventListener(e, (ev) => {
+        ev.preventDefault();
         dropZone.classList.add('dragging');
       });
     });
     
-    ['dragleave', 'drop'].forEach(event => {
-      dropZone.addEventListener(event, (e) => {
-        e.preventDefault();
+    ['dragleave', 'drop'].forEach(e => {
+      dropZone.addEventListener(e, (ev) => {
+        ev.preventDefault();
         dropZone.classList.remove('dragging');
       });
     });
     
-    dropZone.addEventListener('drop', (e) => {
-      // In real app, handle file
-      window.location.href = 'analyzing.html';
+    dropZone.addEventListener('drop', () => {
+      window.location.href = 'parties.html';
     });
     
     fileInput.addEventListener('change', () => {
       if (fileInput.files.length > 0) {
-        window.location.href = 'analyzing.html';
+        window.location.href = 'parties.html';
       }
     });
   </script>

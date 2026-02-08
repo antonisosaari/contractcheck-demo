@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Valitse osapuoli — ContractCheck</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="screen">
+    
+    <header class="header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          <span>📋</span>
+          <span>ContractCheck</span>
+        </a>
+        <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+    
+    <div class="steps">
+      <div class="step-dot completed"></div>
+      <div class="step-dot active"></div>
+      <div class="step-dot"></div>
+      <div class="step-dot"></div>
+    </div>
+    
+    <main class="screen-content">
+      <div class="container">
+        
+        <div class="stack stack-xl animate-fade-in">
+          
+          <div class="stack stack-sm center">
+            <span class="badge badge-success">Sopimus luettu</span>
+            <h2>Kumpaa osapuolta edustat?</h2>
+            <p>Tunnistimme sopimuksesta kaksi osapuolta. Valitse kumpi olet.</p>
+          </div>
+          
+          <div class="stack stack-md" id="partySelection">
+            
+            <div class="party-card" onclick="selectParty(this, 'customer')">
+              <div class="party-icon">🏢</div>
+              <div class="party-name">Asiakas Oy</div>
+              <div class="party-role">Palvelun tilaaja</div>
+            </div>
+            
+            <div class="party-card" onclick="selectParty(this, 'vendor')">
+              <div class="party-icon">💼</div>
+              <div class="party-name">SoftVendor Ltd</div>
+              <div class="party-role">Palvelun toimittaja</div>
+            </div>
+            
+          </div>
+          
+          <div class="card card-glass mt-md">
+            <div class="stack stack-xs">
+              <span class="text-muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">Tunnistetut tiedot</span>
+              <p style="font-size: 0.875rem; color: var(--text);">
+                <strong>Sopimus:</strong> Toimittajasopimus<br>
+                <strong>Päivämäärä:</strong> 15.1.2026<br>
+                <strong>Sivuja:</strong> 12
+              </p>
+            </div>
+          </div>
+          
+          <div class="mt-lg">
+            <button class="btn btn-primary" id="continueBtn" disabled onclick="window.location.href='analyzing.html'">
+              Jatka analyysiin →
+            </button>
+          </div>
+          
+        </div>
+        
+      </div>
+    </main>
+    
+    <footer class="footer">
+      <a href="upload.html" class="btn btn-ghost">← Takaisin</a>
+    </footer>
+    
+  </div>
+  
+  <div class="demo-tag">Demo</div>
+  
+  <script>
+    let selectedParty = null;
+    
+    function selectParty(element, party) {
+      // Remove selection from all
+      document.querySelectorAll('.party-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      
+      // Add selection to clicked
+      element.classList.add('selected');
+      selectedParty = party;
+      
+      // Enable continue button
+      document.getElementById('continueBtn').disabled = false;
+      
+      // Store selection
+      localStorage.setItem('selectedParty', party);
+    }
+  </script>
+  
+  <style>
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+  </style>
+</body>
+</html>
