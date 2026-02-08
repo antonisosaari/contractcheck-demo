@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Lataa sopimus — ContractCheck</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="icons.js"></script>
   <script src="theme.js"></script>
 </head>
 <body>
@@ -13,10 +14,13 @@
     <header class="header">
       <div class="container header-inner">
         <a href="index.html" class="logo">
-          <span>📋</span>
+          <span class="icon icon-md" data-icon="fileText"></span>
           <span>ContractCheck</span>
         </a>
-        <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="toggle-icon icon-sun" data-icon="sun"></span>
+          <span class="toggle-icon icon-moon" data-icon="moon"></span>
+        </button>
       </div>
     </header>
     
@@ -38,7 +42,7 @@
           </div>
           
           <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-            <div class="upload-icon">📄</div>
+            <div class="upload-icon" data-icon="upload"></div>
             <h3>Pudota tiedosto</h3>
             <p class="text-muted">PDF, Word tai kuva</p>
             <div class="file-types">
@@ -54,10 +58,10 @@
             <a href="parties.html" class="card card-interactive">
               <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div class="stack stack-xs">
-                  <span style="font-weight: 600;">Toimittajasopimus</span>
-                  <span class="text-muted" style="font-size: 0.8125rem;">SaaS-palvelun käyttöehdot</span>
+                  <span class="card-title">Toimittajasopimus</span>
+                  <span class="card-desc">SaaS-palvelun käyttöehdot</span>
                 </div>
-                <span style="font-size: 1.25rem;">→</span>
+                <span class="card-arrow icon icon-md" data-icon="chevronRight"></span>
               </div>
             </a>
           </div>
@@ -68,7 +72,10 @@
     </main>
     
     <footer class="footer">
-      <a href="index.html" class="btn btn-ghost">← Takaisin</a>
+      <a href="index.html" class="btn btn-ghost">
+        <span class="icon icon-sm" data-icon="arrowLeft"></span>
+        Takaisin
+      </a>
     </footer>
     
   </div>
@@ -93,14 +100,9 @@
       });
     });
     
-    dropZone.addEventListener('drop', () => {
-      window.location.href = 'parties.html';
-    });
-    
+    dropZone.addEventListener('drop', () => window.location.href = 'parties.html');
     fileInput.addEventListener('change', () => {
-      if (fileInput.files.length > 0) {
-        window.location.href = 'parties.html';
-      }
+      if (fileInput.files.length > 0) window.location.href = 'parties.html';
     });
   </script>
 </body>

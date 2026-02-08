@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Tulokset — ContractCheck</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="icons.js"></script>
   <script src="theme.js"></script>
 </head>
 <body>
@@ -13,10 +14,13 @@
     <header class="header">
       <div class="container header-inner">
         <a href="index.html" class="logo">
-          <span>📋</span>
+          <span class="icon icon-md" data-icon="fileText"></span>
           <span>ContractCheck</span>
         </a>
-        <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="toggle-icon icon-sun" data-icon="sun"></span>
+          <span class="toggle-icon icon-moon" data-icon="moon"></span>
+        </button>
       </div>
     </header>
     
@@ -30,16 +34,15 @@
     <main style="padding: var(--space-lg) 0 var(--space-3xl);">
       <div class="container">
         
-        <div class="stack stack-xl">
+        <!-- Customer View (default) -->
+        <div class="stack stack-xl" id="customerView">
           
-          <!-- Header -->
           <div class="stack stack-md center animate-fade-in">
             <span class="badge badge-danger">Korkea riski</span>
             <h2>Analyysi valmis</h2>
             <p>Toimittajasopimus • Asiakas Oy</p>
           </div>
           
-          <!-- Risk Summary -->
           <div class="risk-summary animate-slide-up">
             <div class="risk-item high">
               <div class="risk-item-left">
@@ -57,36 +60,37 @@
             </div>
           </div>
           
-          <!-- Generated Message -->
           <div class="stack stack-md">
             <h3>Valmis viesti toimittajalle</h3>
             
             <div class="message-box animate-slide-up">
+              <span class="message-label">
+                <span class="icon icon-sm" data-icon="mail"></span>
+                Viesti
+              </span>
               <div class="message-header">
                 <span class="text-muted" style="font-size: 0.8125rem;">Vastaanottaja</span>
                 <span style="font-weight: 500;">SoftVendor Ltd</span>
               </div>
               <div class="message-content">
                 <p>Hei,</p>
-                <p>Olemme käyneet läpi sopimusluonnoksen ja haluaisimme ehdottaa seuraavia muutoksia ennen allekirjoitusta:</p>
+                <p>Olemme käyneet läpi sopimusluonnoksen ja ehdotamme seuraavia muutoksia:</p>
                 <p><strong>1. Vastuunrajoitus (§3.2)</strong><br>
-                Nykyinen raja (1 kk palvelumaksu) on mielestämme liian matala. Ehdotamme <span class="highlight">6 kuukauden palvelumaksuja</span> tai vähintään €50 000 ylärajaa.</p>
+                Ehdotamme <span class="highlight">6 kk palvelumaksuja</span> tai min. €50 000 ylärajaa nykyisen 1 kk sijaan.</p>
                 <p><strong>2. Automaattinen uusinta (§7.1)</strong><br>
-                6 kuukauden irtisanomisaika on pitkä. Ehdotamme <span class="highlight">3 kuukauden irtisanomisaikaa</span> tai automaattisen uusinnan poistamista.</p>
+                Ehdotamme <span class="highlight">3 kk irtisanomisaikaa</span> nykyisen 6 kk sijaan.</p>
                 <p><strong>3. Hinnanmuutokset (§9.3)</strong><br>
-                Pyydämme lisäämään <span class="highlight">vuosittaisen ylärajan (max 5%)</span> hinnanmuutoksille.</p>
-                <p>Odotan kommenttejanne.</p>
-                <p>Ystävällisin terveisin,<br>
-                <strong>Asiakas Oy</strong></p>
+                Pyydämme <span class="highlight">vuosittaista ylärajaa (max 5%)</span>.</p>
+                <p>Ystävällisin terveisin,<br><strong>Asiakas Oy</strong></p>
               </div>
             </div>
             
-            <button class="btn btn-primary" onclick="copyMessage()">
-              📋 Kopioi viesti
+            <button class="btn btn-primary" onclick="copyMessage('customer')">
+              <span class="icon icon-sm" data-icon="copy"></span>
+              Kopioi viesti
             </button>
           </div>
           
-          <!-- Findings -->
           <div class="stack stack-md mt-lg">
             <h3>Löydökset</h3>
             
@@ -95,9 +99,7 @@
                 <span class="finding-title">Tiukka vastuunrajoitus</span>
                 <span class="finding-section">§3.2</span>
               </div>
-              <p class="finding-desc">
-                Vastuuraja (<span class="highlight">1 kk</span>) on toimialan standardia matalampi.
-              </p>
+              <p class="finding-desc">Vastuuraja (<span class="highlight">1 kk</span>) on toimialan standardia matalampi.</p>
             </div>
             
             <div class="finding high">
@@ -105,9 +107,7 @@
                 <span class="finding-title">Pitkä sitoutuminen</span>
                 <span class="finding-section">§7.1</span>
               </div>
-              <p class="finding-desc">
-                <span class="highlight">6 kk irtisanomisaika</span> + automaattinen 12 kk uusinta.
-              </p>
+              <p class="finding-desc"><span class="highlight">6 kk irtisanomisaika</span> + automaattinen 12 kk uusinta.</p>
             </div>
             
             <div class="finding medium">
@@ -115,27 +115,112 @@
                 <span class="finding-title">Yksipuolinen hinnoittelu</span>
                 <span class="finding-section">§9.3</span>
               </div>
-              <p class="finding-desc">
-                Toimittaja voi muuttaa hintoja <span class="highlight">30 pv varoitusajalla</span>.
-              </p>
+              <p class="finding-desc">Hinnanmuutokset <span class="highlight">30 pv varoitusajalla</span> ilman ylärajaa.</p>
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Vendor View -->
+        <div class="stack stack-xl" id="vendorView" style="display: none;">
+          
+          <div class="stack stack-md center animate-fade-in">
+            <span class="badge badge-warning">Keskitason riski</span>
+            <h2>Analyysi valmis</h2>
+            <p>Toimittajasopimus • SoftVendor Ltd</p>
+          </div>
+          
+          <div class="risk-summary animate-slide-up">
+            <div class="risk-item low">
+              <div class="risk-item-left">
+                <span class="risk-count">1</span>
+                <span>Suotuisa</span>
+              </div>
+              <span class="badge badge-success">Hyvä</span>
+            </div>
+            <div class="risk-item medium">
+              <div class="risk-item-left">
+                <span class="risk-count">2</span>
+                <span>Huomioitavaa</span>
+              </div>
+              <span class="badge badge-warning">Keski</span>
+            </div>
+          </div>
+          
+          <div class="stack stack-md">
+            <h3>Valmis viesti asiakkaalle</h3>
+            
+            <div class="message-box animate-slide-up">
+              <span class="message-label">
+                <span class="icon icon-sm" data-icon="mail"></span>
+                Viesti
+              </span>
+              <div class="message-header">
+                <span class="text-muted" style="font-size: 0.8125rem;">Vastaanottaja</span>
+                <span style="font-weight: 500;">Asiakas Oy</span>
+              </div>
+              <div class="message-content">
+                <p>Hei,</p>
+                <p>Kiitos sopimusluonnoksesta. Haluamme varmistaa muutaman kohdan:</p>
+                <p><strong>1. Maksuehto (§4.1)</strong><br>
+                Ehdotamme <span class="highlight">14 pv netto</span> nykyisen 30 pv sijaan palvelun jatkuvuuden varmistamiseksi.</p>
+                <p><strong>2. SLA-sanktiot (§6.2)</strong><br>
+                Nykyinen 20% sanktio on korkea. Ehdotamme <span class="highlight">max 10% kuukausimaksusta</span>.</p>
+                <p>Muilta osin sopimus näyttää hyvältä.</p>
+                <p>Ystävällisin terveisin,<br><strong>SoftVendor Ltd</strong></p>
+              </div>
             </div>
             
+            <button class="btn btn-primary" onclick="copyMessage('vendor')">
+              <span class="icon icon-sm" data-icon="copy"></span>
+              Kopioi viesti
+            </button>
           </div>
           
-          <!-- Actions -->
           <div class="stack stack-md mt-lg">
-            <a href="upload.html" class="btn btn-secondary">
-              Tarkista toinen sopimus
-            </a>
+            <h3>Löydökset</h3>
+            
+            <div class="finding low">
+              <div class="finding-header">
+                <span class="finding-title">Vastuunrajoitus suojaa</span>
+                <span class="finding-section">§3.2</span>
+              </div>
+              <p class="finding-desc">Vastuuraja (<span class="highlight">1 kk</span>) on sinulle edullinen.</p>
+            </div>
+            
+            <div class="finding medium">
+              <div class="finding-header">
+                <span class="finding-title">Pitkä maksuehto</span>
+                <span class="finding-section">§4.1</span>
+              </div>
+              <p class="finding-desc"><span class="highlight">30 pv maksuaika</span> voi vaikuttaa kassavirtaan.</p>
+            </div>
+            
+            <div class="finding medium">
+              <div class="finding-header">
+                <span class="finding-title">Korkeat SLA-sanktiot</span>
+                <span class="finding-section">§6.2</span>
+              </div>
+              <p class="finding-desc"><span class="highlight">20% sanktio</span> SLA-rikkomuksista on korkea.</p>
+            </div>
           </div>
           
-          <!-- Disclaimer -->
-          <div class="card" style="background: var(--warning-soft); border-color: var(--warning);">
-            <p style="font-size: 0.8125rem; color: var(--text);">
-              ⚠️ ContractCheck ei ole lakimiespalvelu. Suosittelemme lakimieskonsultaatiota kriittisissä sopimuksissa.
+        </div>
+        
+        <!-- Common actions -->
+        <div class="stack stack-md mt-xl">
+          <a href="upload.html" class="btn btn-secondary">
+            Tarkista toinen sopimus
+          </a>
+        </div>
+        
+        <div class="card mt-lg" style="background: var(--warning-soft); border-color: var(--warning);">
+          <div style="display: flex; gap: var(--space-sm); align-items: start;">
+            <span class="icon icon-sm" style="color: var(--warning); flex-shrink: 0;" data-icon="alertTriangle"></span>
+            <p style="font-size: 0.8125rem; color: var(--text); margin: 0;">
+              ContractCheck ei ole lakimiespalvelu. Suosittelemme lakimieskonsultaatiota kriittisissä sopimuksissa.
             </p>
           </div>
-          
         </div>
         
       </div>
@@ -146,30 +231,57 @@
   <div class="demo-tag">Demo</div>
   
   <script>
-    function copyMessage() {
-      const message = `Hei,
+    // Show correct view based on selected party
+    const party = localStorage.getItem('selectedParty') || 'customer';
+    if (party === 'vendor') {
+      document.getElementById('customerView').style.display = 'none';
+      document.getElementById('vendorView').style.display = 'flex';
+    }
+    
+    function copyMessage(type) {
+      let message = '';
+      if (type === 'customer') {
+        message = `Hei,
 
-Olemme käyneet läpi sopimusluonnoksen ja haluaisimme ehdottaa seuraavia muutoksia ennen allekirjoitusta:
+Olemme käyneet läpi sopimusluonnoksen ja ehdotamme seuraavia muutoksia:
 
 1. Vastuunrajoitus (§3.2)
-Nykyinen raja (1 kk palvelumaksu) on mielestämme liian matala. Ehdotamme 6 kuukauden palvelumaksuja tai vähintään €50 000 ylärajaa.
+Ehdotamme 6 kk palvelumaksuja tai min. €50 000 ylärajaa nykyisen 1 kk sijaan.
 
 2. Automaattinen uusinta (§7.1)
-6 kuukauden irtisanomisaika on pitkä. Ehdotamme 3 kuukauden irtisanomisaikaa tai automaattisen uusinnan poistamista.
+Ehdotamme 3 kk irtisanomisaikaa nykyisen 6 kk sijaan.
 
 3. Hinnanmuutokset (§9.3)
-Pyydämme lisäämään vuosittaisen ylärajan (max 5%) hinnanmuutoksille.
-
-Odotan kommenttejanne.
+Pyydämme vuosittaista ylärajaa (max 5%).
 
 Ystävällisin terveisin,
 Asiakas Oy`;
+      } else {
+        message = `Hei,
+
+Kiitos sopimusluonnoksesta. Haluamme varmistaa muutaman kohdan:
+
+1. Maksuehto (§4.1)
+Ehdotamme 14 pv netto nykyisen 30 pv sijaan palvelun jatkuvuuden varmistamiseksi.
+
+2. SLA-sanktiot (§6.2)
+Nykyinen 20% sanktio on korkea. Ehdotamme max 10% kuukausimaksusta.
+
+Muilta osin sopimus näyttää hyvältä.
+
+Ystävällisin terveisin,
+SoftVendor Ltd`;
+      }
       
       navigator.clipboard.writeText(message).then(() => {
-        const btn = event.target;
-        btn.innerHTML = '✓ Kopioitu!';
+        const btn = event.target.closest('.btn');
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = `<span class="icon icon-sm" data-icon="check"></span> Kopioitu!`;
+        // Re-inject icon
+        btn.querySelector('[data-icon]').innerHTML = Icons.check;
         setTimeout(() => {
-          btn.innerHTML = '📋 Kopioi viesti';
+          btn.innerHTML = originalHtml;
+          btn.querySelector('[data-icon]').innerHTML = Icons.copy;
         }, 2000);
       });
     }

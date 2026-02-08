@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Valitse osapuoli — ContractCheck</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="icons.js"></script>
   <script src="theme.js"></script>
 </head>
 <body>
@@ -13,10 +14,13 @@
     <header class="header">
       <div class="container header-inner">
         <a href="index.html" class="logo">
-          <span>📋</span>
+          <span class="icon icon-md" data-icon="fileText"></span>
           <span>ContractCheck</span>
         </a>
-        <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="toggle-icon icon-sun" data-icon="sun"></span>
+          <span class="toggle-icon icon-moon" data-icon="moon"></span>
+        </button>
       </div>
     </header>
     
@@ -41,13 +45,13 @@
           <div class="stack stack-md" id="partySelection">
             
             <div class="party-card" onclick="selectParty(this, 'customer')">
-              <div class="party-icon">🏢</div>
+              <div class="party-icon" data-icon="building"></div>
               <div class="party-name">Asiakas Oy</div>
               <div class="party-role">Palvelun tilaaja</div>
             </div>
             
             <div class="party-card" onclick="selectParty(this, 'vendor')">
-              <div class="party-icon">💼</div>
+              <div class="party-icon" data-icon="briefcase"></div>
               <div class="party-name">SoftVendor Ltd</div>
               <div class="party-role">Palvelun toimittaja</div>
             </div>
@@ -67,7 +71,8 @@
           
           <div class="mt-lg">
             <button class="btn btn-primary" id="continueBtn" disabled onclick="window.location.href='analyzing.html'">
-              Jatka analyysiin →
+              Jatka analyysiin
+              <span class="icon icon-sm" data-icon="arrowRight"></span>
             </button>
           </div>
           
@@ -77,7 +82,10 @@
     </main>
     
     <footer class="footer">
-      <a href="upload.html" class="btn btn-ghost">← Takaisin</a>
+      <a href="upload.html" class="btn btn-ghost">
+        <span class="icon icon-sm" data-icon="arrowLeft"></span>
+        Takaisin
+      </a>
     </footer>
     
   </div>
@@ -88,29 +96,15 @@
     let selectedParty = null;
     
     function selectParty(element, party) {
-      // Remove selection from all
       document.querySelectorAll('.party-card').forEach(card => {
         card.classList.remove('selected');
       });
       
-      // Add selection to clicked
       element.classList.add('selected');
       selectedParty = party;
-      
-      // Enable continue button
       document.getElementById('continueBtn').disabled = false;
-      
-      // Store selection
       localStorage.setItem('selectedParty', party);
     }
   </script>
-  
-  <style>
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-  </style>
 </body>
 </html>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Analysoidaan — ContractCheck</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="icons.js"></script>
   <script src="theme.js"></script>
 </head>
 <body>
@@ -13,10 +14,13 @@
     <header class="header">
       <div class="container header-inner">
         <a href="index.html" class="logo">
-          <span>📋</span>
+          <span class="icon icon-md" data-icon="fileText"></span>
           <span>ContractCheck</span>
         </a>
-        <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="toggle-icon icon-sun" data-icon="sun"></span>
+          <span class="toggle-icon icon-moon" data-icon="moon"></span>
+        </button>
       </div>
     </header>
     
@@ -40,7 +44,7 @@
           <div class="stack stack-sm" id="analysisSteps">
             
             <div class="analysis-step" id="step1">
-              <div class="step-icon">1</div>
+              <div class="step-icon-num">1</div>
               <div class="stack stack-xs">
                 <span style="font-weight: 500;">Analysoidaan ehtoja</span>
                 <span class="text-muted" style="font-size: 0.8125rem;">Vastuut, hinnat, irtisanominen</span>
@@ -48,7 +52,7 @@
             </div>
             
             <div class="analysis-step" id="step2">
-              <div class="step-icon">2</div>
+              <div class="step-icon-num">2</div>
               <div class="stack stack-xs">
                 <span style="font-weight: 500;">Tunnistetaan riskit</span>
                 <span class="text-muted" style="font-size: 0.8125rem;">Vertailu toimialastandardeihin</span>
@@ -56,7 +60,7 @@
             </div>
             
             <div class="analysis-step" id="step3">
-              <div class="step-icon">3</div>
+              <div class="step-icon-num">3</div>
               <div class="stack stack-xs">
                 <span style="font-weight: 500;">Luodaan ehdotukset</span>
                 <span class="text-muted" style="font-size: 0.8125rem;">Muutosehdotukset kohdittain</span>
@@ -64,7 +68,7 @@
             </div>
             
             <div class="analysis-step" id="step4">
-              <div class="step-icon">4</div>
+              <div class="step-icon-num">4</div>
               <div class="stack stack-xs">
                 <span style="font-weight: 500;">Kirjoitetaan viesti</span>
                 <span class="text-muted" style="font-size: 0.8125rem;">Valmis viesti vastapuolelle</span>
@@ -91,7 +95,7 @@
         const prev = document.getElementById(steps[currentStep - 1]);
         prev.classList.remove('active');
         prev.classList.add('completed');
-        prev.querySelector('.step-icon').innerHTML = '✓';
+        prev.querySelector('.step-icon-num').innerHTML = Icons.check;
       }
       
       if (currentStep < steps.length) {
@@ -99,9 +103,7 @@
         currentStep++;
         setTimeout(advanceStep, 1000);
       } else {
-        setTimeout(() => {
-          window.location.href = 'results.html';
-        }, 500);
+        setTimeout(() => window.location.href = 'results.html', 500);
       }
     }
     
